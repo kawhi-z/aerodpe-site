@@ -25,7 +25,7 @@ assert.ok(decodedCodes.includes("CA.I.A.K1"), "Should decode CA.I.A.K1");
 
 const pa1bk1 = res.matched.find((m) => m.found.code === "PA.I.B.K1" && !m.subMatchedFromBase);
 assert.ok(pa1bk1.found.corrected, "PA.1.B.K1 should flag corrected=true");
-assert.ok(pa1bk1.found.note.includes("1 to I"), "Correction note should explain 1 -> I");
+assert.ok(pa1bk1.found.note.includes("1 to an I"), "Correction note should explain 1 -> an I");
 
 const subMatch = res.matched.find((m) => m.found.code === "PA.I.B.K1a");
 assert.ok(subMatch && subMatch.subMatchedFromBase, "Sub-element PA.I.B.K1a should resolve to PA.I.B.K1");
