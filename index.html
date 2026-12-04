@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free FAA AKTR Code Decoder (PPL, IR, CPL) — Official 2026 ACS Lookup | AeroDPE</title>
+  <meta name="description" content="Paste your FAA Airman Knowledge Test Report (AKTR) codes to decode all 2,722 PPL, Instrument, and Commercial ACS elements instantly—with OCR typo repair, printable study sheets, and a live 1-question AI DPE oral drill." />
+  <meta name="keywords" content="FAA AKTR code decoder, AKTR lookup, FAA ACS codes, Private Pilot ACS, Instrument Rating ACS, Commercial Pilot ACS, checkride oral prep, AeroDPE" />
+  <link rel="canonical" href="https://kawhi-z.github.io/aerodpe-site/" />
+  <link rel="icon" type="image/png" href="app-icon.png" />
+  <link rel="apple-touch-icon" href="app-icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free FAA AKTR Knowledge Test Code Decoder (PPL, IR, CPL) · AeroDPE" />
+  <meta property="og:description" content="Decode every missed AKTR code across 2,722 official FAA ACS elements, catch OCR typos, and practice a live DPE cross-examination out loud." />
+  <meta property="og:image" content="https://kawhi-z.github.io/aerodpe-site/app-icon.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AeroDPE Free FAA AKTR Code Decoder",
+    "url": "https://kawhi-z.github.io/aerodpe-site/",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "description": "Free FAA Airman Knowledge Test Report (AKTR) code decoder and ACS element lookup across Private Pilot (ACS-6C), Instrument Rating (ACS-8C), and Commercial Pilot (ACS-7B).",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./">
+        <img src="app-icon.png" alt="AeroDPE Icon" />
+        <div>
+          <div class="brand-name">AeroDPE</div>
+          <div class="brand-tag">FAA AKTR &amp; CHECKRIDE ORAL PREP</div>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-secondary" id="printBtn">Print Study Sheet</button>
+        <a class="btn btn-primary" href="https://apps.apple.com/app/id6842347972" target="_blank" rel="noopener">
+          Get AeroDPE on iOS App Store →
+        </a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">100% FREE · 2,722 OFFICIAL FAA ACS ELEMENTS · NO SIGN-IN REQUIRED</div>
+      <h1>Free <span>FAA AKTR Code Decoder</span> &amp; Live DPE Oral Drill</h1>
+      <p class="lead">
+        Examiners are required by the FAA ACS to quiz you on every code you missed on your written knowledge test.
+        Paste your AKTR codes (even messy OCR text from a photo) to decode every Private (PPL), Instrument (IR), and Commercial (CPL) element instantly and practice the exact DPE trap out loud.
+      </p>
+      <div class="stats-row">
+        <span class="stat-pill">PPL (ACS-6C): 1,192 Elements</span>
+        <span class="stat-pill">Instrument (ACS-8C): 338 Elements</span>
+        <span class="stat-pill">Commercial (ACS-7B): 1,192 Elements</span>
+        <span class="stat-pill">Auto-Fixes Common OCR Typos (1→I, 0→O, 5→S)</span>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="decoderTitle">
+      <div class="panel-head">
+        <h2 class="panel-title" id="decoderTitle">1. Paste Your Missed AKTR / PSI Score Report Codes</h2>
+        <span class="meta-line" style="margin:0;">Supports commas, spaces, new lines, or full pasted paragraphs</span>
+      </div>
+      <textarea id="aktrInput" placeholder="Example: PA.I.A.K1, PA.I.B.K1, PA.I.E.K1, IR.I.B.K1, CA.I.A.K1"></textarea>
+      <div class="toolbar no-print">
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="decodeBtn">Decode AKTR Codes</button>
+          <button type="button" class="btn btn-secondary" id="sampleBtn">Load Sample PPL AKTR</button>
+          <button type="button" class="btn btn-ghost" id="clearBtn">Clear</button>
+        </div>
+        <span class="meta-line" style="margin:0;">Runs 100% locally in your browser — your score stays private.</span>
+      </div>
+
+      <div id="decodedSummary" class="summary-strip hidden"></div>
+      <div id="decodedResults" class="results-grid"></div>
+      <div id="unmatchedBox" class="ocr-chip hidden" style="display:block;margin-top:12px;"></div>
+    </section>
+
+    <section class="panel" id="lookupPanel" aria-labelledby="lookupTitle">
+      <div class="panel-head">
+        <h2 class="panel-title" id="lookupTitle">2. Search All 2,722 Official FAA ACS Elements</h2>
+      </div>
+      <input type="search" id="searchInput" placeholder="Search by code or topic (e.g. PA.I.B.K1, 91.213, Class Bravo, pro-rata, alternate, CG)..." />
+      <div class="pills" id="certPills">
+        <button type="button" class="pill active" data-cert="ALL">All Certificates (2,722)</button>
+        <button type="button" class="pill" data-cert="PPL">PPL · PA (1,192)</button>
+        <button type="button" class="pill" data-cert="IR">Instrument · IR (338)</button>
+        <button type="button" class="pill" data-cert="CPL">Commercial · CA (1,192)</button>
+      </div>
+      <div class="pills" id="kindPills">
+        <button type="button" class="pill active" data-kind="ALL">All Types</button>
+        <button type="button" class="pill" data-kind="K">K · Knowledge</button>
+        <button type="button" class="pill" data-kind="R">R · Risk Management</button>
+        <button type="button" class="pill" data-kind="S">S · Skill</button>
+      </div>
+      <div class="meta-line" id="searchStats"></div>
+      <div class="results-grid" id="searchResults"></div>
+    </section>
+
+    <section class="cta-banner">
+      <div style="max-width:620px;">
+        <div class="eyebrow" style="margin-bottom:8px;">SEARCH "AERODPE" ON THE APP STORE</div>
+        <h2 style="margin:0 0 8px;font-size:24px;">Want an AI DPE to Cross-Examine Your Weak Codes by Voice?</h2>
+        <p style="margin:0;color:var(--ink-2);font-size:15px;">
+          AeroDPE on iPhone &amp; iPad includes a built-in camera AKTR scanner, 714 FAA-cited flashcards, approach plates, and live voice DPE follow-ups calibrated to your checkride date.
+        </p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-amber" href="https://apps.apple.com/app/id6842347972" target="_blank" rel="noopener">
+          Download AeroDPE (7-Day Free Trial) →
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <div>AeroDPE is an independent FAA checkride study simulator and is not affiliated with the FAA or PSI Services.</div>
+      <div>
+        <a href="https://apps.apple.com/app/id6842347972" target="_blank" rel="noopener">App Store (ID: 6842347972)</a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="simModal" role="dialog" aria-modal="true" aria-labelledby="simTitle">
+    <div class="modal">
+      <div class="code-head">
+        <div class="code-badges">
+          <span class="badge-code mono" id="simCodeBadge">PA.I.B.K1</span>
+          <span class="badge-trap">1-QUESTION AI DPE ORAL DRILL</span>
+        </div>
+        <button type="button" class="btn btn-ghost" id="modalCloseBtn">Close ✕</button>
+      </div>
+      <h3 id="simTitle" style="margin:6px 0 4px;">Speak Your Answer Out Loud</h3>
+      <div class="meta-line" id="simMeta"></div>
+
+      <div class="dpe-preview-box" style="margin-top:12px;font-size:16px;color:var(--ink);">
+        <strong>Examiner:</strong> “<span id="simQuestion"></span>”
+      </div>
+
+      <div class="btn-row" style="margin-top:14px;">
+        <button type="button" class="btn btn-secondary" id="simSpeakBtn">🔊 Replay Examiner Voice</button>
+        <button type="button" class="btn btn-amber" id="simTimerBtn">⏱ Start 5-Sec Oral Timer</button>
+        <button type="button" class="btn btn-primary" id="simRevealBtn">Show FAA Answer &amp; Trap</button>
+      </div>
+
+      <div class="countdown-box hidden" id="simCountdownBox">
+        <div class="mono" style="font-size:12px;font-weight:800;letter-spacing:0.08em;">ANSWER YOUR DPE OUT LOUD</div>
+        <div class="countdown-num mono" id="simCountdownNum">5s</div>
+        <div class="bar-track"><div class="bar-fill" id="simCountdownFill"></div></div>
+      </div>
+
+      <div class="hidden" id="simDebrief">
+        <div class="debrief-card debrief-fail">
+          <strong>❌ Common Disapproval Trap:</strong>
+          <p style="margin:6px 0 0;" id="simFailText"></p>
+        </div>
+        <div class="debrief-card debrief-pass">
+          <strong>✅ Passing FAA-Cited Answer:</strong>
+          <p style="margin:6px 0 0;" id="simPassText"></p>
+          <div class="meta-line mono" style="margin:8px 0 0;color:#6ee7b7;" id="simCitation"></div>
+        </div>
+        <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span class="meta-line" style="margin:0;">Practice real multi-turn DPE interruptions &amp; full oral exams:</span>
+          <a class="btn btn-amber" href="https://apps.apple.com/app/id6842347972" target="_blank" rel="noopener">Open AeroDPE on iOS →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/acs-data.js"></script>
+  <script src="aktr-parser.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
