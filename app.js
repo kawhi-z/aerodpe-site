@@ -62,6 +62,10 @@
   function renderCard(entry, extra) {
     const found = extra && extra.found;
     const isCurated = entry.curated === "1";
+    const guideSlug = entry.code.toLowerCase().replace(/\./g, "-");
+    const guideBtn = isCurated
+      ? `<a class="btn btn-ghost" href="acs/${guideSlug}/">Full FAA Guide →</a>`
+      : "";
     const ocrNote = found && found.note ? `<div class="ocr-chip">OCR Fix: ${escapeHtml(found.note)}</div>` : "";
     const subNote =
       extra && extra.subMatchedFromBase
@@ -77,9 +81,12 @@
             <span class="badge-cert">${escapeHtml(entry.kind === "K" ? "Knowledge" : entry.kind === "R" ? "Risk Mgmt" : "Skill")}</span>
             ${isCurated ? '<span class="badge-trap">HIGH-FAIL DPE TRAP</span>' : ""}
           </div>
-          <button type="button" class="btn btn-primary sim-trigger" data-code="${escapeHtml(entry.code)}">
-            Practice Out Loud (AI DPE)
-          </button>
+          <div class="btn-row">
+            ${guideBtn}
+            <button type="button" class="btn btn-primary sim-trigger" data-code="${escapeHtml(entry.code)}">
+              Practice Out Loud (AI DPE)
+            </button>
+          </div>
         </div>
         <div class="meta-line">${escapeHtml(entry.areaName)} → <strong>${escapeHtml(entry.taskName)}</strong></div>
         <p class="elem-text">${escapeHtml(entry.text)}</p>
@@ -287,12 +294,19 @@
     simDebrief.classList.remove("hidden");
   });
 
-  // Support deep link ?codes=PA.I.B.K1,PA.I.E.K1
+  // Support deep links ?codes=PA.I.B.K1,PA.I.E.K1, ?code=PA.I.B.K1, and ?cert=PPL|IR|CPL
   const params = new URLSearchParams(window.location.search);
-  const urlCodes = params.get("codes");
+  const urlCodes = params.get("codes") || params.get("code");
   if (urlCodes) {
     aktrInput.value = urlCodes;
     runDecode();
+  }
+  const urlCert = (params.get("cert") || "").toUpperCase();
+  if (["PPL", "IR", "CPL"].includes(urlCert)) {
+    activeCert = urlCert;
+    for (const p of certPills.querySelectorAll(".pill")) {
+      p.classList.toggle("active", p.dataset.cert === urlCert);
+    }
   }
   runSearch();
 })();

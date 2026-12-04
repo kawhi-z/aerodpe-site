@@ -6,30 +6,101 @@
   <title>Free FAA AKTR Code Decoder (PPL, IR, CPL) — Official 2026 ACS Lookup | AeroDPE</title>
   <meta name="description" content="Paste your FAA Airman Knowledge Test Report (AKTR) codes to decode all 2,722 PPL, Instrument, and Commercial ACS elements instantly—with OCR typo repair, printable study sheets, and a live 1-question AI DPE oral drill." />
   <meta name="keywords" content="FAA AKTR code decoder, AKTR lookup, FAA ACS codes, Private Pilot ACS, Instrument Rating ACS, Commercial Pilot ACS, checkride oral prep, AeroDPE" />
-  <link rel="canonical" href="https://kawhi-z.github.io/aerodpe-site/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#070d18" />
+  <meta name="apple-itunes-app" content="app-id=6842347972" />
+  <link rel="canonical" href="https://aerodpe.krisfun.com/" />
   <link rel="icon" type="image/png" href="app-icon.png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
 
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AeroDPE" />
+  <meta property="og:url" content="https://aerodpe.krisfun.com/" />
   <meta property="og:title" content="Free FAA AKTR Knowledge Test Code Decoder (PPL, IR, CPL) · AeroDPE" />
   <meta property="og:description" content="Decode every missed AKTR code across 2,722 official FAA ACS elements, catch OCR typos, and practice a live DPE cross-examination out loud." />
-  <meta property="og:image" content="https://kawhi-z.github.io/aerodpe-site/app-icon.png" />
+  <meta property="og:image" content="https://aerodpe.krisfun.com/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free FAA AKTR Knowledge Test Code Decoder (PPL, IR, CPL) · AeroDPE" />
+  <meta name="twitter:description" content="Decode every missed AKTR code across 2,722 official FAA ACS elements, catch OCR typos, and practice a live DPE cross-examination out loud." />
+  <meta name="twitter:image" content="https://aerodpe.krisfun.com/og-card.png" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "AeroDPE Free FAA AKTR Code Decoder",
-    "url": "https://kawhi-z.github.io/aerodpe-site/",
-    "applicationCategory": "EducationalApplication",
-    "operatingSystem": "Any",
-    "description": "Free FAA Airman Knowledge Test Report (AKTR) code decoder and ACS element lookup across Private Pilot (ACS-6C), Instrument Rating (ACS-8C), and Commercial Pilot (ACS-7B).",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AeroDPE Free FAA AKTR Code Decoder",
+        "url": "https://aerodpe.krisfun.com/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "description": "Free FAA Airman Knowledge Test Report (AKTR) code decoder and ACS element lookup across Private Pilot (ACS-6C), Instrument Rating (ACS-8C), and Commercial Pilot (ACS-7B).",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "AeroDPE: Checkride Oral Exam",
+        "operatingSystem": "iOS, iPadOS",
+        "applicationCategory": "EducationalApplication",
+        "url": "https://apps.apple.com/app/id6842347972",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you read an FAA AKTR code like PA.I.B.K1?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each FAA Airman Knowledge Test Report code breaks into four parts: Certificate prefix (PA = Private Pilot, IR = Instrument Rating, CA = Commercial Pilot), Roman numeral Area of Operation (e.g. I = Preflight Preparation), uppercase Task letter (e.g. B = Airworthiness Requirements), and element type/number (K = Knowledge, R = Risk Management, S = Skill)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a DPE have to test every missed AKTR code on my FAA checkride?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Per FAA Airman Certification Standards (ACS), the Designated Pilot Examiner (DPE) reviews your AKTR score report before the practical test and must evaluate every deficient Knowledge or Risk Management area listed in your missed learning statement codes during the oral exam."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which FAA ACS editions are indexed in this decoder?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The decoder indexes all 2,722 official elements across Private Pilot Airplane (FAA-S-ACS-6C, 1,192 elements), Instrument Rating Airplane (FAA-S-ACS-8C, 338 elements), and Commercial Pilot Airplane (FAA-S-ACS-7B, 1,192 elements)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the decoder fix 1 to I, 0 to O, or 5 to S automatically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Printed PSI AKTR sheets and phone OCR scans routinely confuse Roman numeral I with digit 1 or lowercase l, and Skill prefix S with 5. Our parser applies positional OCR repair matching AeroDPE's iOS Apple Vision scanner while preserving true sub-elements like K1l and K3l."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my AKTR score report uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All 2,722 FAA ACS elements run strictly locally inside your browser with zero account sign-up or telemetry upload of your score sheet."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
   <link rel="stylesheet" href="styles.css" />
@@ -45,6 +116,9 @@
         </div>
       </a>
       <div class="nav-actions">
+        <a class="btn btn-ghost" href="ppl-aktr-codes/">PPL Hub</a>
+        <a class="btn btn-ghost" href="instrument-aktr-codes/">IR Hub</a>
+        <a class="btn btn-ghost" href="commercial-aktr-codes/">CPL Hub</a>
         <button type="button" class="btn btn-secondary" id="printBtn">Print Study Sheet</button>
         <a class="btn btn-primary" href="https://apps.apple.com/app/id6842347972" target="_blank" rel="noopener">
           Get AeroDPE on iOS App Store →
@@ -108,6 +182,85 @@
       <div class="results-grid" id="searchResults"></div>
     </section>
 
+    <!-- SEO_HUBS_START -->
+    <section class="panel no-print" id="seoBrowsePanel" aria-labelledby="browseTitle">
+      <div class="panel-head">
+        <h2 class="panel-title" id="browseTitle">Browse Official FAA ACS Certificate Hubs &amp; High-Fail DPE Traps</h2>
+        <span class="meta-line" style="margin:0;">Direct deep dives by rating &amp; examiner favorite cross-exam questions</span>
+      </div>
+      <div class="hub-grid">
+        <a class="hub-card" href="ppl-aktr-codes/">
+          <div class="badge-cert mono">FAA-S-ACS-6C · 1,192 ELEMENTS</div>
+          <h3>Private Pilot (PPL) AKTR Guide →</h3>
+          <p>Every missed Private Pilot Airplane (PAR) written code maps to FAA-S-ACS-6C. Review all 1,192 official Knowledge, Risk Management, and Skill elem… (14 high-fail DPE breakdowns)</p>
+        </a>
+        <a class="hub-card" href="instrument-aktr-codes/">
+          <div class="badge-cert mono">FAA-S-ACS-8C · 338 ELEMENTS</div>
+          <h3>Instrument Rating (IR) AKTR Guide →</h3>
+          <p>Decode Instrument Rating Airplane (IRA) AKTR codes under FAA-S-ACS-8C. Master IFR currency, alternates, lost-comms/clearance rules, and approach-… (5 high-fail DPE breakdowns)</p>
+        </a>
+        <a class="hub-card" href="commercial-aktr-codes/">
+          <div class="badge-cert mono">FAA-S-ACS-7B · 1,192 ELEMENTS</div>
+          <h3>Commercial Pilot (CPL) AKTR Guide →</h3>
+          <p>Every missed Commercial Pilot Airplane (CAX) knowledge test code maps to FAA-S-ACS-7B. Review all 1,192 Commercial ACS elements, holding-out trap… (3 high-fail DPE breakdowns)</p>
+        </a>
+      </div>
+      <div class="meta-line" style="margin:8px 0 4px;">Top 22 High-Fail Checkride Oral Traps (Full CFR Breakdown + Answer Key):</div>
+      <div class="trap-pill-grid">
+        <a class="trap-link-pill" href="acs/pa-i-a-k1/"><code>PA.I.A.K1</code><span>Pilot Qualifications</span></a>
+        <a class="trap-link-pill" href="acs/pa-i-a-k3/"><code>PA.I.A.K3</code><span>Pilot Qualifications</span></a>
+        <a class="trap-link-pill" href="acs/pa-i-b-k1/"><code>PA.I.B.K1</code><span>Airworthiness Requirements</span></a>
+        <a class="trap-link-pill" href="acs/pa-i-b-k2/"><code>PA.I.B.K2</code><span>Airworthiness Requirements</span></a>
+        <a class="trap-link-pill" href="acs/pa-i-b-k3/"><code>PA.I.B.K3</code><span>Airworthiness Requirements</span></a>
+        <a class="trap-link-pill" href="acs/pa-i-c-k2/"><code>PA.I.C.K2</code><span>Weather Information</span></a>
+        <a class="trap-link-pill" href="acs/pa-i-c-k3/"><code>PA.I.C.K3</code><span>Weather Information</span></a>
+        <a class="trap-link-pill" href="acs/pa-i-d-k1/"><code>PA.I.D.K1</code><span>Cross-Country Flight Planning</span></a>
+        <a class="trap-link-pill" href="acs/pa-i-e-k1/"><code>PA.I.E.K1</code><span>National Airspace System</span></a>
+        <a class="trap-link-pill" href="acs/pa-i-e-k2/"><code>PA.I.E.K2</code><span>National Airspace System</span></a>
+        <a class="trap-link-pill" href="acs/pa-i-f-k1/"><code>PA.I.F.K1</code><span>Performance and Limitations</span></a>
+        <a class="trap-link-pill" href="acs/pa-i-f-k2/"><code>PA.I.F.K2</code><span>Performance and Limitations</span></a>
+        <a class="trap-link-pill" href="acs/pa-i-g-k1/"><code>PA.I.G.K1</code><span>Operation of Systems</span></a>
+        <a class="trap-link-pill" href="acs/pa-i-h-k1/"><code>PA.I.H.K1</code><span>Human Factors</span></a>
+        <a class="trap-link-pill" href="acs/ir-i-a-k1/"><code>IR.I.A.K1</code><span>Pilot Qualifications</span></a>
+        <a class="trap-link-pill" href="acs/ir-i-b-k1/"><code>IR.I.B.K1</code><span>Weather Information</span></a>
+        <a class="trap-link-pill" href="acs/ir-i-b-k2/"><code>IR.I.B.K2</code><span>Weather Information</span></a>
+        <a class="trap-link-pill" href="acs/ir-ii-a-k1/"><code>IR.II.A.K1</code><span>Aircraft Systems Related to Instrument Flight Rules (IFR) Operations</span></a>
+        <a class="trap-link-pill" href="acs/ir-v-b-k1/"><code>IR.V.B.K1</code><span>Departure, En Route, and Arrival Operations</span></a>
+        <a class="trap-link-pill" href="acs/ca-i-a-k1/"><code>CA.I.A.K1</code><span>Pilot Qualifications</span></a>
+        <a class="trap-link-pill" href="acs/ca-i-b-k1/"><code>CA.I.B.K1</code><span>Airworthiness Requirements</span></a>
+        <a class="trap-link-pill" href="acs/ca-i-f-k1/"><code>CA.I.F.K1</code><span>Performance and Limitations</span></a>
+      </div>
+    </section>
+    <!-- SEO_HUBS_END -->
+
+    <section class="panel no-print" id="seoFaqPanel" aria-labelledby="faqTitle">
+      <div class="panel-head">
+        <h2 class="panel-title" id="faqTitle">FAA AKTR &amp; Checkride Oral Exam FAQ</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How do you read an FAA AKTR code like PA.I.B.K1?</summary>
+          <p>Each FAA Airman Knowledge Test Report code has four parts: Certificate prefix (<code>PA</code> = Private Pilot, <code>IR</code> = Instrument Rating, <code>CA</code> = Commercial Pilot), Roman numeral Area of Operation (e.g. <code>I</code> = Preflight Preparation), Task letter (e.g. <code>B</code> = Airworthiness Requirements), and element type/number (<code>K</code> = Knowledge, <code>R</code> = Risk Management, <code>S</code> = Skill).</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does a DPE have to test every missed AKTR code on my checkride?</summary>
+          <p>Yes. Per FAA Airman Certification Standards (ACS), the Designated Pilot Examiner (DPE) inspects your AKTR report before starting the practical test and must evaluate every deficient knowledge or risk area reflected by your missed codes during the ground oral.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which FAA ACS editions are indexed in this decoder?</summary>
+          <p>All <strong>2,722</strong> official elements across <a href="ppl-aktr-codes/">Private Pilot Airplane (FAA-S-ACS-6C · 1,192)</a>, <a href="instrument-aktr-codes/">Instrument Rating Airplane (FAA-S-ACS-8C · 338)</a>, and <a href="commercial-aktr-codes/">Commercial Pilot Airplane (FAA-S-ACS-7B · 1,192)</a> are searchable here.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why does the decoder automatically fix 1 to I, 0 to O, or 5 to S?</summary>
+          <p>Scanned PSI AKTR score sheets frequently misread Roman numeral <code>I</code> as digit <code>1</code> or lowercase <code>l</code>, or Skill prefix <code>S</code> as <code>5</code>. Our parser repairs positional OCR errors cleanly while preserving real FAA sub-elements like <code>K1l</code> and <code>K3l</code>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is my AKTR score report uploaded anywhere?</summary>
+          <p>No. Decoding and live 1-question drills run 100% client-side inside your browser so your written exam codes stay completely private.</p>
+        </details>
+      </div>
+    </section>
+
     <section class="cta-banner">
       <div style="max-width:620px;">
         <div class="eyebrow" style="margin-bottom:8px;">SEARCH "AERODPE" ON THE APP STORE</div>
@@ -125,7 +278,13 @@
 
     <footer>
       <div>AeroDPE is an independent FAA checkride study simulator and is not affiliated with the FAA or PSI Services.</div>
-      <div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="ppl-aktr-codes/">PPL ACS-6C</a>
+        <a href="instrument-aktr-codes/">IR ACS-8C</a>
+        <a href="commercial-aktr-codes/">CPL ACS-7B</a>
+        <a href="https://truedpe.krisfun.com/support" target="_blank" rel="noopener">Support</a>
+        <a href="https://truedpe.krisfun.com/privacy" target="_blank" rel="noopener">Privacy</a>
+        <a href="https://truedpe.krisfun.com/terms" target="_blank" rel="noopener">Terms</a>
         <a href="https://apps.apple.com/app/id6842347972" target="_blank" rel="noopener">App Store (ID: 6842347972)</a>
       </div>
     </footer>

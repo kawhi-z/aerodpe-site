@@ -1,0 +1,35 @@
+# AeroDPE — Free FAA AKTR Code Decoder & AI Checkride Oral Prep
+
+> Free browser-based lookup and OCR repair tool covering all 2,722 official FAA Airman Certification Standards (ACS) elements across Private Pilot (ACS-6C), Instrument Rating (ACS-8C), and Commercial Pilot (ACS-7B).
+
+- Primary Decoder Tool: https://aerodpe.krisfun.com/
+- iOS App Store: https://apps.apple.com/app/id6842347972
+
+## Certificate Hubs
+- [Private Pilot (PPL) ACS-6C Hub — 1,192 elements](https://aerodpe.krisfun.com/ppl-aktr-codes/)
+- [Instrument Rating (IR) ACS-8C Hub — 338 elements](https://aerodpe.krisfun.com/instrument-aktr-codes/)
+- [Commercial Pilot (CPL) ACS-7B Hub — 1,192 elements](https://aerodpe.krisfun.com/commercial-aktr-codes/)
+
+## Curated High-Fail DPE Oral Traps (22)
+- [PA.I.A.K1 (Pilot Qualifications)](https://aerodpe.krisfun.com/acs/pa-i-a-k1/): 14 CFR § 61.113(c) · § 61.57 · § 61.56 — A friend asks you to fly them to Dallas for THEIR meeting and offers to pay 50% of the fuel and rental. Legal or illegal?
+- [PA.I.A.K3 (Pilot Qualifications)](https://aerodpe.krisfun.com/acs/pa-i-a-k3/): 14 CFR § 61.23 · § 61.53 — You are 28 years old with a First-Class Medical issued 14 months ago. Can you exercise Private Pilot privileges today?
+- [PA.I.B.K1 (Airworthiness Requirements)](https://aerodpe.krisfun.com/acs/pa-i-b-k1/): 14 CFR § 91.213(d) · § 91.205 · § 91.409 — Your landing light burns out before a daytime VFR cross-country and you have no MEL. Can you fly, and what 4 steps must you take?
+- [PA.I.B.K2 (Airworthiness Requirements)](https://aerodpe.krisfun.com/acs/pa-i-b-k2/): 14 CFR § 43.3(g) · Part 43 App. A(c) · § 43.9 — Can you change your own airplane's oil and sign off the logbook, and what must that entry include?
+- [PA.I.B.K3 (Airworthiness Requirements)](https://aerodpe.krisfun.com/acs/pa-i-b-k3/): 14 CFR § 91.213 · § 91.403 · § 21.197 — Your annual inspection expired yesterday and your mechanic is two airports away. How can you legally fly it there?
+- [PA.I.C.K2 (Weather Information)](https://aerodpe.krisfun.com/acs/pa-i-c-k2/): FAA AIM 7-1-27 · AC 00-6B — A severe thunderstorm sits along your route with steep radar gradients. How far clear must you stay?
+- [PA.I.C.K3 (Weather Information)](https://aerodpe.krisfun.com/acs/pa-i-c-k3/): 14 CFR § 91.103 · AIM 7-1-3 — Under 14 CFR § 91.103, what specific preflight items must you verify before a cross-country beyond the vicinity of an airport?
+- [PA.I.D.K1 (Cross-Country Flight Planning)](https://aerodpe.krisfun.com/acs/pa-i-d-k1/): FAA Pilot's Handbook (PHAK Ch. 16) · 14 CFR § 91.103 — True airspeed vs calibrated airspeed vs groundspeed: which increases with altitude at a constant IAS, and why?
+- [PA.I.E.K1 (National Airspace System)](https://aerodpe.krisfun.com/acs/pa-i-e-k1/): 14 CFR § 91.155 · § 91.131 — You are VFR inside Class Bravo airspace at 4,500 ft. State your exact visibility and cloud clearance minimums.
+- [PA.I.E.K2 (National Airspace System)](https://aerodpe.krisfun.com/acs/pa-i-e-k2/): 14 CFR § 91.215 · § 91.225 · AIM 3-2-3 — Where is ADS-B Out and a Mode C transponder required without an ATC authorization?
+- [PA.I.F.K1 (Performance and Limitations)](https://aerodpe.krisfun.com/acs/pa-i-f-k1/): PHAK Ch. 10 · 14 CFR § 91.9 — Compare flying near the AFT CG limit versus the FORWARD CG limit for cruise speed, stall speed, and spin recovery.
+- [PA.I.F.K2 (Performance and Limitations)](https://aerodpe.krisfun.com/acs/pa-i-f-k2/): PHAK Ch. 11 · POH Sec. 5 — On a hot, humid, high-elevation afternoon (high density altitude), what happens to takeoff roll, climb rate, and true airspeed?
+- [PA.I.G.K1 (Operation of Systems)](https://aerodpe.krisfun.com/acs/pa-i-g-k1/): PHAK Ch. 7 · 14 CFR § 91.205 — Your engine-driven vacuum pump fails in flight. Which instruments immediately become unreliable, and which still work?
+- [PA.I.H.K1 (Human Factors)](https://aerodpe.krisfun.com/acs/pa-i-h-k1/): 14 CFR § 91.211 · AIM 8-1-2 — At what cabin pressure altitudes must crew vs passengers be provided supplemental oxygen under Part 91?
+- [IR.I.A.K1 (Pilot Qualifications)](https://aerodpe.krisfun.com/acs/ir-i-a-k1/): 14 CFR § 61.57(c) · § 61.51 — You logged 6 approaches, holding, and tracking 5 months ago, plus 1 approach this month. Can you file IFR solo today?
+- [IR.I.B.K1 (Weather Information)](https://aerodpe.krisfun.com/acs/ir-i-b-k1/): 14 CFR § 91.169 · AIM 5-1-8 — Your destination has an instrument approach, ceiling 1,800 ft overcast, 4 SM visibility +/- 1 hour of ETA. Do you need an alternate?
+- [IR.I.B.K2 (Weather Information)](https://aerodpe.krisfun.com/acs/ir-i-b-k2/): 14 CFR § 91.167 · AIM 5-1-8 — How much fuel is legally required when filing an IFR flight plan with an alternate?
+- [IR.II.A.K1 (Aircraft Systems Related to Instrument Flight Rules (IFR) Operations)](https://aerodpe.krisfun.com/acs/ir-ii-a-k1/): 14 CFR § 91.175(c) · AIM 5-4-20 — At Decision Altitude on an ILS, you only see the approach light system with red terminating bars. Can you descend to 100 ft above TDZE?
+- [IR.V.B.K1 (Departure, En Route, and Arrival Operations)](https://aerodpe.krisfun.com/acs/ir-v-b-k1/): 14 CFR § 91.185 · AIM 6-4-1 — You lose two-way radio comms in IMC while on an assigned radar vector. State the exact route and altitude rules.
+- [CA.I.A.K1 (Pilot Qualifications)](https://aerodpe.krisfun.com/acs/ca-i-a-k1/): 14 CFR § 61.133 · § 119.1(e) · AC 120-12A — Someone hires you as a Commercial Pilot to fly them in YOUR airplane from Miami to Tampa. Legal under Part 91?
+- [CA.I.B.K1 (Airworthiness Requirements)](https://aerodpe.krisfun.com/acs/ca-i-b-k1/): 14 CFR § 91.205 · § 91.213 · § 91.409 — You fly a company-owned Cessna 172 for paid sightseeing rides within 25 NM. Does it need a 100-hour inspection?
+- [CA.I.F.K1 (Performance and Limitations)](https://aerodpe.krisfun.com/acs/ca-i-f-k1/): PHAK Ch. 10 · 14 CFR § 91.9 — Explain why Va (maneuvering speed) increases as aircraft weight increases.
