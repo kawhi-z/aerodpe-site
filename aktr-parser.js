@@ -86,8 +86,14 @@
       const task = fixSegment(match[5], true, letterMap, changes);
       const dot3 = fixSegment(match[6], false, dotMap, changes);
       const kind = fixSegment(match[7], true, kindMap, changes);
-      const num = fixSegment(match[8], false, digitMap, changes);
-      const sub = match[9] || "";
+      let rawNum = match[8];
+      let sub = match[9] || "";
+      // FAA sub-elements reach letter 'l' (e.g. PA.I.C.K3l). When a real digit precedes lowercase 'l' and no sub-letter matched, keep 'l' as sub-element instead of turning '3l' into '31'.
+      if (!sub && /^[0-9OoI|]{1,2}l$/.test(rawNum)) {
+        sub = "l";
+        rawNum = rawNum.slice(0, -1);
+      }
+      const num = fixSegment(rawNum, false, digitMap, changes);
 
       const code = prefix + dot1 + area + dot2 + task + dot3 + kind + num + sub;
       if (!VALID_RE.test(code)) continue;
