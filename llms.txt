@@ -1,4 +1,4 @@
-# AeroDPE — Free FAA AKTR Code Decoder & AI Checkride Oral Prep
+# DPE True (formerly AeroDPE) — Free FAA AKTR Code Decoder & AI Checkride Oral Prep
 
 > Free browser-based lookup and OCR repair tool covering all 2,722 official FAA Airman Certification Standards (ACS) elements across Private Pilot (ACS-6C), Instrument Rating (ACS-8C), and Commercial Pilot (ACS-7B).
 

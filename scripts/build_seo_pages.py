@@ -23,7 +23,7 @@ CERT_CONFIG = {
         "acs_doc": "FAA-S-ACS-6C",
         "prefix": "PA",
         "h1": "Private Pilot (PPL) FAA AKTR Codes — ACS-6C Guide",
-        "meta_title": "Private Pilot (PPL) AKTR Codes & Checkride Oral Traps — FAA-S-ACS-6C | AeroDPE",
+        "meta_title": "Private Pilot (PPL) AKTR Codes & Checkride Oral Traps — FAA-S-ACS-6C | DPE True",
         "meta_desc": "Browse all 1,192 Private Pilot Airplane (PA / ACS-6C) AKTR codes by Area & Task, plus in-depth DPE oral exam traps for 91.213 inop equipment, 61.113 pro-rata, Class Bravo, and aft CG.",
         "lead": "Every missed Private Pilot Airplane (PAR) written code maps to FAA-S-ACS-6C. Review all 1,192 official Knowledge, Risk Management, and Skill elements by Area & Task before your DPE checkride oral.",
         "faqs": [
@@ -47,7 +47,7 @@ CERT_CONFIG = {
         "acs_doc": "FAA-S-ACS-8C",
         "prefix": "IR",
         "h1": "Instrument Rating (IR) FAA AKTR Codes — ACS-8C Guide",
-        "meta_title": "Instrument Rating (IR) AKTR Codes & IFR Oral Traps — FAA-S-ACS-8C | AeroDPE",
+        "meta_title": "Instrument Rating (IR) AKTR Codes & IFR Oral Traps — FAA-S-ACS-8C | DPE True",
         "meta_desc": "Explore all 338 Instrument Rating Airplane (IR / ACS-8C) AKTR codes plus DPE checkride breakdowns for 61.57(c) currency, 1-2-3 alternate rule (91.169), IFR fuel reserves, and 91.175 minimums.",
         "lead": "Decode Instrument Rating Airplane (IRA) AKTR codes under FAA-S-ACS-8C. Master IFR currency, alternates, lost-comms/clearance rules, and approach-light visual references before facing your CFII/DPE.",
         "faqs": [
@@ -61,7 +61,7 @@ CERT_CONFIG = {
             ),
             (
                 "How do I drill missed IR codes out loud before checkride day?",
-                "Click Practice Out Loud on any IR element or paste all of your IRA AKTR codes into the AeroDPE Decoder to rehearse rapid rule -> number -> scenario callouts.",
+                "Click Practice Out Loud on any IR element or paste all of your IRA AKTR codes into the DPE True Decoder to rehearse rapid rule -> number -> scenario callouts.",
             ),
         ],
     },
@@ -71,7 +71,7 @@ CERT_CONFIG = {
         "acs_doc": "FAA-S-ACS-7B",
         "prefix": "CA",
         "h1": "Commercial Pilot (CPL) FAA AKTR Codes — ACS-7B Guide",
-        "meta_title": "Commercial Pilot (CPL) AKTR Codes & Oral Traps — FAA-S-ACS-7B | AeroDPE",
+        "meta_title": "Commercial Pilot (CPL) AKTR Codes & Oral Traps — FAA-S-ACS-7B | DPE True",
         "meta_desc": "Inspect all 1,192 Commercial Pilot Airplane (CA / ACS-7B) AKTR codes and deep DPE guides covering Part 119 holding-out privileges (CA.I.A.K1), 100-hour inspection rules (CA.I.B.K1), and high-altitude pressurization.",
         "lead": "Every missed Commercial Pilot Airplane (CAX) knowledge test code maps to FAA-S-ACS-7B. Review all 1,192 Commercial ACS elements, holding-out traps, and commercial maintenance distinctions.",
         "faqs": [
@@ -84,7 +84,7 @@ CERT_CONFIG = {
                 "Commercial checkrides probe CA.I.B.K1 heavily on 14 CFR § 91.409(b) 100-hour inspection requirements for flight instruction vs aircraft carried for hire, including when the 10-hour overfly allowance applies.",
             ),
             (
-                "Are all 1,192 CA.* codes indexed in the free AeroDPE decoder?",
+                "Are all 1,192 CA.* codes indexed in the free DPE True decoder?",
                 "Yes. Every Knowledge, Risk Management, and Skill statement from FAA-S-ACS-7B is searchable by code, CFR section, or topic.",
             ),
         ],
@@ -124,7 +124,7 @@ def render_head(
   <link rel="apple-touch-icon" href="{rel_root}app-icon.png" />
 
   <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="AeroDPE" />
+  <meta property="og:site_name" content="DPE True" />
   <meta property="og:url" content="{esc(canonical_url)}" />
   <meta property="og:title" content="{esc(og_title)}" />
   <meta property="og:description" content="{esc(og_desc)}" />
@@ -146,9 +146,9 @@ def render_head(
 def render_topbar(rel_root: str) -> str:
     return f"""    <header class="topbar">
       <a class="brand" href="{rel_root}">
-        <img src="{rel_root}app-icon.png" alt="AeroDPE Icon" />
+        <img src="{rel_root}app-icon.png" alt="DPE True Icon" />
         <div>
-          <div class="brand-name">AeroDPE</div>
+          <div class="brand-name">DPE True</div>
           <div class="brand-tag">FAA AKTR &amp; CHECKRIDE ORAL PREP</div>
         </div>
       </a>
@@ -158,7 +158,7 @@ def render_topbar(rel_root: str) -> str:
         <a class="btn btn-ghost" href="{rel_root}instrument-aktr-codes/">IR Hub</a>
         <a class="btn btn-ghost" href="{rel_root}commercial-aktr-codes/">CPL Hub</a>
         <a class="btn btn-primary" href="{APP_STORE_URL}" target="_blank" rel="noopener">
-          Get AeroDPE on iOS App Store →
+          Get DPE True on iOS App Store →
         </a>
       </div>
     </header>"""
@@ -166,7 +166,7 @@ def render_topbar(rel_root: str) -> str:
 
 def render_footer(rel_root: str) -> str:
     return f"""    <footer>
-      <div>AeroDPE is an independent FAA checkride study simulator and is not affiliated with the FAA or PSI Services.</div>
+      <div>DPE True (formerly AeroDPE) is an independent FAA checkride study simulator and is not affiliated with the FAA or PSI Services.</div>
       <div style="display:flex;gap:14px;flex-wrap:wrap;">
         <a href="{rel_root}ppl-aktr-codes/">PPL ACS-6C</a>
         <a href="{rel_root}instrument-aktr-codes/">IR ACS-8C</a>
@@ -333,7 +333,7 @@ def build_cert_hubs(items: list[dict], curated_items: list[dict]) -> list[str]:
       <p class="lead">{esc(cfg['lead'])}</p>
       <div class="btn-row" style="margin-top:16px;">
         <a class="btn btn-primary" href="../?cert={cert}">Search &amp; Filter All {len(cert_items):,} {cert} Codes →</a>
-        <a class="btn btn-amber" href="{APP_STORE_URL}" target="_blank" rel="noopener">Drill {cert} Voice Checkride in AeroDPE →</a>
+        <a class="btn btn-amber" href="{APP_STORE_URL}" target="_blank" rel="noopener">Drill {cert} Voice Checkride in DPE True →</a>
       </div>
     </section>
 
@@ -420,7 +420,7 @@ def build_curated_detail_pages(items: list[dict], curated_items: list[dict]) -> 
                     f'        <a class="trap-link-pill" href="../../acs/{r_slug}/"><code>{esc(r["code"])}</code><span>{esc(r["taskName"])}</span></a>'
                 )
 
-        title = f"{code} Explained — {c['taskName']} | FAA AKTR Decoder · AeroDPE"
+        title = f"{code} Explained — {c['taskName']} | FAA AKTR Decoder · DPE True"
         desc = (
             f"What FAA ACS code {code} ({c['certLabel']} · {c['taskName']}) means on your AKTR written score report: "
             f"{c['citation']}. Includes DPE oral question, common disapproval trap, and passing answer."
@@ -435,7 +435,7 @@ def build_curated_detail_pages(items: list[dict], curated_items: list[dict]) -> 
                     "description": desc,
                     "url": canonical,
                     "dateModified": TODAY,
-                    "author": {"@type": "Organization", "name": "AeroDPE"},
+                    "author": {"@type": "Organization", "name": "DPE True"},
                 },
                 {
                     "@type": "BreadcrumbList",
@@ -497,7 +497,7 @@ def build_curated_detail_pages(items: list[dict], curated_items: list[dict]) -> 
       <p class="lead"><strong>Official FAA ACS Statement:</strong> {esc(c['text'])}</p>
       <div class="btn-row" style="margin-top:16px;">
         <a class="btn btn-primary" href="../../?code={esc(code)}">Drill {esc(code)} Out Loud in Decoder →</a>
-        <a class="btn btn-amber" href="{APP_STORE_URL}" target="_blank" rel="noopener">Practice Full AI Checkride in AeroDPE →</a>
+        <a class="btn btn-amber" href="{APP_STORE_URL}" target="_blank" rel="noopener">Practice Full AI Checkride in DPE True →</a>
       </div>
     </section>
 
@@ -588,7 +588,7 @@ def write_meta_files(all_urls: list[str], curated_items: list[dict]) -> None:
         f"- [{c['code']} ({c['taskName']})]({DOMAIN}/acs/{slugify_code(c['code'])}/): {c['citation']} — {c['dpeQuestion']}"
         for c in curated_items
     ]
-    llms = f"""# AeroDPE — Free FAA AKTR Code Decoder & AI Checkride Oral Prep
+    llms = f"""# DPE True (formerly AeroDPE) — Free FAA AKTR Code Decoder & AI Checkride Oral Prep
 
 > Free browser-based lookup and OCR repair tool covering all 2,722 official FAA Airman Certification Standards (ACS) elements across Private Pilot (ACS-6C), Instrument Rating (ACS-8C), and Commercial Pilot (ACS-7B).
 
@@ -617,7 +617,7 @@ def main() -> None:
 
     all_urls = [f"{DOMAIN}/"] + hub_urls + detail_urls
     write_meta_files(all_urls, curated_items)
-    print(f"Built AeroDPE SEO pages: total_sitemap_urls={len(all_urls)} (hubs={len(hub_urls)}, traps={len(detail_urls)})")
+    print(f"Built DPE True SEO pages: total_sitemap_urls={len(all_urls)} (hubs={len(hub_urls)}, traps={len(detail_urls)})")
 
 
 if __name__ == "__main__":

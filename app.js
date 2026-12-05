@@ -120,7 +120,7 @@
       </div>
       <div class="btn-row no-print">
         ${totalMatched > 0 ? `<button type="button" class="btn btn-secondary" id="inlinePrintBtn">Print Study Sheet</button>` : ""}
-        <a class="btn btn-amber" href="${APP_STORE_URL}" target="_blank" rel="noopener">Drill All Missed Codes in AeroDPE →</a>
+        <a class="btn btn-amber" href="${APP_STORE_URL}" target="_blank" rel="noopener">Drill All Missed Codes in DPE True →</a>
       </div>
     `;
 
