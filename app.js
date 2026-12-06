@@ -50,6 +50,13 @@
   let activeKind = "ALL";
   let countdownHandle = null;
   let currentSimEntry = null;
+  let decodeTrackTimer = null;
+
+  function track(eventName, props) {
+    if (typeof window.DpeTrack === "function") {
+      window.DpeTrack(eventName, props);
+    }
+  }
 
   function escapeHtml(str) {
     return String(str)
@@ -98,9 +105,13 @@
     `;
   }
 
-  function runDecode() {
+  function runDecode(trigger) {
     const raw = aktrInput.value.trim();
     if (!raw) {
+      if (decodeTrackTimer) {
+        clearTimeout(decodeTrackTimer);
+        decodeTrackTimer = null;
+      }
       decodedSummary.classList.add("hidden");
       decodedResults.innerHTML = "";
       unmatchedBox.classList.add("hidden");
@@ -110,6 +121,24 @@
     const res = window.AktrParser.resolveDecodedCodes(raw, catalogMap);
     const totalMatched = res.matched.length;
     const ocrFixCount = res.matched.filter((m) => m.found.corrected).length;
+
+    const decodePayload = {
+      matched_count: totalMatched,
+      unmatched_count: res.unmatched.length,
+      ocr_fix_count: ocrFixCount,
+      dominant_cert: res.dominantCert || "unknown",
+      trigger: trigger || "input",
+    };
+    if (trigger === "input") {
+      if (decodeTrackTimer) clearTimeout(decodeTrackTimer);
+      decodeTrackTimer = setTimeout(() => track("web_aktr_decoded", decodePayload), 800);
+    } else {
+      if (decodeTrackTimer) {
+        clearTimeout(decodeTrackTimer);
+        decodeTrackTimer = null;
+      }
+      track("web_aktr_decoded", decodePayload);
+    }
 
     decodedSummary.classList.remove("hidden");
     decodedSummary.innerHTML = `
@@ -126,7 +155,10 @@
 
     const inlinePrintBtn = document.getElementById("inlinePrintBtn");
     if (inlinePrintBtn) {
-      inlinePrintBtn.addEventListener("click", () => window.print());
+      inlinePrintBtn.addEventListener("click", () => {
+        track("web_study_sheet_printed", { source: "decoded_summary", matched_count: totalMatched });
+        window.print();
+      });
     }
 
     if (totalMatched === 0) {
@@ -210,6 +242,11 @@
     simCitation.textContent = entry.citation;
 
     modalBackdrop.classList.add("open");
+    track("web_dpe_drill_opened", {
+      acs_code: entry.code,
+      cert: entry.cert,
+      curated: entry.curated === "1",
+    });
     speakText(entry.dpeQuestion);
   }
 
@@ -229,6 +266,13 @@
         stopCountdown();
         simCountdownBox.classList.add("hidden");
         simDebrief.classList.remove("hidden");
+        if (currentSimEntry) {
+          track("web_dpe_drill_revealed", {
+            acs_code: currentSimEntry.code,
+            cert: currentSimEntry.cert,
+            via: "timer",
+          });
+        }
       }
     }, 100);
   }
@@ -241,17 +285,20 @@
     modalBackdrop.classList.remove("open");
   }
 
-  decodeBtn.addEventListener("click", runDecode);
-  aktrInput.addEventListener("input", runDecode);
+  decodeBtn.addEventListener("click", () => runDecode("button"));
+  aktrInput.addEventListener("input", () => runDecode("input"));
   sampleBtn.addEventListener("click", () => {
     aktrInput.value = SAMPLE_REPORT;
-    runDecode();
+    runDecode("sample");
   });
   clearBtn.addEventListener("click", () => {
     aktrInput.value = "";
-    runDecode();
+    runDecode("clear");
   });
-  printBtn.addEventListener("click", () => window.print());
+  printBtn.addEventListener("click", () => {
+    track("web_study_sheet_printed", { source: "header" });
+    window.print();
+  });
 
   searchInput.addEventListener("input", runSearch);
   certPills.addEventListener("click", (ev) => {
@@ -292,6 +339,13 @@
     stopCountdown();
     simCountdownBox.classList.add("hidden");
     simDebrief.classList.remove("hidden");
+    if (currentSimEntry) {
+      track("web_dpe_drill_revealed", {
+        acs_code: currentSimEntry.code,
+        cert: currentSimEntry.cert,
+        via: "button",
+      });
+    }
   });
 
   // Support deep links ?codes=PA.I.B.K1,PA.I.E.K1, ?code=PA.I.B.K1, and ?cert=PPL|IR|CPL
@@ -299,7 +353,7 @@
   const urlCodes = params.get("codes") || params.get("code");
   if (urlCodes) {
     aktrInput.value = urlCodes;
-    runDecode();
+    runDecode("url");
   }
   const urlCert = (params.get("cert") || "").toUpperCase();
   if (["PPL", "IR", "CPL"].includes(urlCert)) {

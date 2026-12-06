@@ -14,7 +14,7 @@ DATA_PATH = SITE_DIR / "data" / "acs-index.json"
 INDEX_HTML = SITE_DIR / "index.html"
 DOMAIN = "https://aerodpe.krisfun.com"
 APP_STORE_URL = "https://apps.apple.com/app/id6842347972"
-TODAY = "2026-12-04"
+TODAY = "2026-12-06"
 
 CERT_CONFIG = {
     "PPL": {
@@ -140,6 +140,7 @@ def render_head(
 {ld_json}
   </script>
   <link rel="stylesheet" href="{rel_root}styles.css" />
+  <script src="{rel_root}analytics.js"></script>
 </head>"""
 
 
