@@ -87,6 +87,8 @@
 
   function inferSection(anchor) {
     if (!anchor || !anchor.closest) return "page";
+    if (anchor.closest(".sticky-cta-bar")) return "sticky_bar";
+    if (anchor.closest(".acs-cta-card")) return "acs_answer_cta";
     if (anchor.closest("#simModal")) return "modal";
     if (anchor.closest("#decodedSummary")) return "decoded_summary";
     if (anchor.closest(".cta-banner")) return "cta_banner";
@@ -95,6 +97,32 @@
     if (anchor.closest("footer")) return "footer";
     var sec = anchor.closest("section[id], div[id]");
     return sec && sec.id ? sec.id : "page";
+  }
+
+  function initStickyCtaBar() {
+    var bar = document.querySelector(".sticky-cta-bar");
+    if (!bar) return;
+    try {
+      if (window.sessionStorage && window.sessionStorage.getItem("aerodpe_sticky_dismissed") === "1") {
+        bar.setAttribute("hidden", "");
+        return;
+      }
+    } catch (_e) {}
+    var dismissBtn = bar.querySelector(".sticky-cta-dismiss");
+    if (dismissBtn) {
+      dismissBtn.addEventListener("click", function () {
+        bar.setAttribute("hidden", "");
+        try {
+          if (window.sessionStorage) window.sessionStorage.setItem("aerodpe_sticky_dismissed", "1");
+        } catch (_e) {}
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initStickyCtaBar);
+  } else {
+    initStickyCtaBar();
   }
 
   document.addEventListener("click", function (ev) {

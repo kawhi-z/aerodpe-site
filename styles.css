@@ -634,12 +634,135 @@ footer a {
   font-size: 14px;
 }
 
+body {
+  padding-bottom: 76px;
+}
+
+.acs-cta-card {
+  margin-top: 20px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(245, 158, 11, 0.14));
+  border: 1px solid var(--line-bright);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.acs-cta-card-copy {
+  flex: 1 1 280px;
+}
+
+.acs-cta-card-copy .eyebrow {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.acs-cta-card-copy h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.acs-cta-card-copy p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.sticky-cta-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  background: rgba(11, 18, 32, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line-bright);
+  padding: 10px 16px;
+}
+
+.sticky-cta-bar[hidden] {
+  display: none !important;
+}
+
+.sticky-cta-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sticky-cta-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sticky-cta-text strong {
+  font-size: 14px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sticky-cta-text span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.sticky-cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sticky-cta-actions .btn {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+.sticky-cta-dismiss {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  line-height: 1;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.sticky-cta-dismiss:hover {
+  color: var(--ink);
+  border-color: var(--line-bright);
+}
+
+@media (max-width: 640px) {
+  .sticky-cta-text span {
+    display: none;
+  }
+}
+
 @media print {
   body {
     background: #ffffff !important;
     color: #111827 !important;
+    padding-bottom: 0 !important;
   }
-  .no-print, .topbar .nav-actions, .cta-banner, .modal-backdrop, #lookupPanel {
+  .no-print, .topbar .nav-actions, .cta-banner, .acs-cta-card, .sticky-cta-bar, .modal-backdrop, #lookupPanel {
     display: none !important;
   }
   .panel, .code-card, .hero {

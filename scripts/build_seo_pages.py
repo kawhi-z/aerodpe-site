@@ -14,7 +14,7 @@ DATA_PATH = SITE_DIR / "data" / "acs-index.json"
 INDEX_HTML = SITE_DIR / "index.html"
 DOMAIN = "https://aerodpe.krisfun.com"
 APP_STORE_URL = "https://apps.apple.com/app/id6842347972"
-TODAY = "2026-12-06"
+TODAY = "2026-12-08"
 
 CERT_CONFIG = {
     "PPL": {
@@ -178,6 +178,21 @@ def render_footer(rel_root: str) -> str:
         <a href="{APP_STORE_URL}" target="_blank" rel="noopener">App Store (ID: 6842347972)</a>
       </div>
     </footer>"""
+
+
+def render_sticky_cta_bar(context_label: str = "Practice FAA Oral Checkride") -> str:
+    return f"""  <div class="sticky-cta-bar no-print" role="region" aria-label="DPE True App Download">
+    <div class="sticky-cta-inner">
+      <div class="sticky-cta-text">
+        <strong>{esc(context_label)}</strong>
+        <span>DPE True — Voice AI FAA Checkride Examiner · Free iOS Practice</span>
+      </div>
+      <div class="sticky-cta-actions">
+        <a class="btn btn-amber" href="{APP_STORE_URL}" target="_blank" rel="noopener">Practice Free on iPhone →</a>
+        <button class="sticky-cta-dismiss" type="button" aria-label="Dismiss App Store bar">×</button>
+      </div>
+    </div>
+  </div>"""
 
 
 def inject_home_hubs(items: list[dict], curated_items: list[dict]) -> None:
@@ -379,6 +394,7 @@ def build_cert_hubs(items: list[dict], curated_items: list[dict]) -> list[str]:
 
 {render_footer("../")}
   </div>
+{render_sticky_cta_bar(f"{cfg['title_name']} ({cfg['acs_doc']}) — Oral Prep")}
 </body>
 </html>
 """
@@ -498,7 +514,7 @@ def build_curated_detail_pages(items: list[dict], curated_items: list[dict]) -> 
       <p class="lead"><strong>Official FAA ACS Statement:</strong> {esc(c['text'])}</p>
       <div class="btn-row" style="margin-top:16px;">
         <a class="btn btn-primary" href="../../?code={esc(code)}">Drill {esc(code)} Out Loud in Decoder →</a>
-        <a class="btn btn-amber" href="{APP_STORE_URL}" target="_blank" rel="noopener">Practice Full AI Checkride in DPE True →</a>
+        <a class="btn btn-amber" href="{APP_STORE_URL}" target="_blank" rel="noopener">Practice {esc(code)} Out Loud with AI DPE (Free) →</a>
       </div>
     </section>
 
@@ -518,6 +534,15 @@ def build_curated_detail_pages(items: list[dict], curated_items: list[dict]) -> 
         <strong>✅ Passing FAA-Cited Answer ({esc(c['citation'])}):</strong>
         <p style="margin:6px 0 0;">{esc(c['passAnswer'])}</p>
       </div>
+    </section>
+
+    <section class="acs-cta-card no-print">
+      <div class="acs-cta-card-copy">
+        <div class="eyebrow">Voice Checkride Rehearsal · {esc(code)}</div>
+        <h3>Say this answer out loud to an AI Examiner</h3>
+        <p>Practice {esc(code)} ({esc(c['taskName'])}) under real checkride follow-up pressure in DPE True — free on iPhone before checkride day.</p>
+      </div>
+      <a class="btn btn-amber" href="{APP_STORE_URL}" target="_blank" rel="noopener">Try {esc(code)} Oral Exam Free →</a>
     </section>
 
     <section class="panel">
@@ -551,6 +576,7 @@ def build_curated_detail_pages(items: list[dict], curated_items: list[dict]) -> 
 
 {render_footer("../../")}
   </div>
+{render_sticky_cta_bar(f"Checkride Drill: {code} ({c['taskName']})")}
 </body>
 </html>
 """
